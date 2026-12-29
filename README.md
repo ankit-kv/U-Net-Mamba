@@ -1,4 +1,4 @@
-# U-Net-Mamba for meibomian gland segmentation
+# U-Net-Mamba for Meibomian Gland Segmentation
 
 This PyTorch implementation combines U-Net, Mamba and channel attention for binary segmentation on MGD-1K. The model returns raw logits. The default loss combines Dice, focal and binary cross-entropy terms.
 
