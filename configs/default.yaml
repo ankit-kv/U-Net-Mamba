@@ -1,0 +1,57 @@
+experiment:
+  name: unet_mamba
+  seed: 0
+  output_dir: runs
+  deterministic: false
+
+data:
+  split_csv: data/splits/split_seed_0.csv
+  image_size: [256, 256]
+  resize_mode: direct_resize
+  threshold: 0.5
+  num_workers: 4
+  batch_size: 8
+  pin_memory: true
+  augment: true
+
+model:
+  name: unet_mamba
+  input_channels: 3
+  num_classes: 1
+  base_channels: 64
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  dropout: 0.1
+  use_mamba: true
+  use_channel_attention: true
+  use_residual: true
+  mamba_placement: all
+  scan_order: raster
+
+loss:
+  name: combined
+  dice_weight: 0.4
+  focal_weight: 0.3
+  bce_weight: 0.3
+  focal_alpha: 1.0
+  focal_gamma: 2.0
+
+training:
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: adam
+  scheduler: reduce_on_plateau
+  scheduler_factor: 0.5
+  scheduler_patience: 10
+  early_stopping_patience: 25
+  amp: true
+  selection_metric: dice
+
+evaluation:
+  save_predictions: true
+  compute_surface_metrics: true
+  compute_morphology: true
+  surface_tolerance_px: 2.0
+
